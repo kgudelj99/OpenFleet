@@ -22,13 +22,14 @@ function normalizeEnum<T extends string>(value: unknown, map: EnumMap<T>): T {
 }
 
 const USER_ROLE_MAP: EnumMap<UserRole> = {
-  values: ['Viewer', 'Technician', 'Supervisor', 'FleetManager', 'Administrator'],
+  values: ['Viewer', 'Technician', 'Supervisor', 'FleetManager', 'Administrator', 'Employee'],
   byIndex: {
     0: 'Viewer',
     1: 'Technician',
     2: 'Supervisor',
     3: 'FleetManager',
     4: 'Administrator',
+    5: 'Employee',
   },
   fallback: 'Viewer',
 }
@@ -180,8 +181,14 @@ export function serializeInspectionStatus(status: InspectionStatus): number {
 }
 
 export function serializeUserRole(role: UserRole): number {
-  const index = USER_ROLE_MAP.values.indexOf(role)
-  return index >= 0 ? index : 0
+  const entry = Object.entries(USER_ROLE_MAP.byIndex)
+    .find(([, mappedRole]) => mappedRole === role)
+
+  if (!entry) {
+    throw new Error(`Unknown user role: ${role}`)
+  }
+
+  return Number(entry[0])
 }
 
 export function normalizeAssetStatus(status: unknown): AssetStatus {

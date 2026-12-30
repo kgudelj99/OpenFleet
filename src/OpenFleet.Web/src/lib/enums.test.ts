@@ -107,13 +107,20 @@ describe('serializeInspectionStatus', () => {
 describe('serializeUserRole', () => {
   it('maps user role strings to numeric API values', () => {
     expect(serializeUserRole('Viewer')).toBe(0)
+    expect(serializeUserRole('FleetManager')).toBe(3)
     expect(serializeUserRole('Administrator')).toBe(4)
+    expect(serializeUserRole('Employee')).toBe(5)
   })
 })
 
 describe('normalizeUserRole', () => {
   it('maps administrator role from API index', () => {
     expect(normalizeUserRole(4)).toBe('Administrator')
+  })
+
+  it('maps employee role from API index', () => {
+    expect(normalizeUserRole(5)).toBe('Employee')
+    expect(normalizeUserRole('5')).toBe('Employee')
   })
 })
 

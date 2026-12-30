@@ -38,6 +38,7 @@ const ROLE_OPTIONS = [
   'Supervisor',
   'FleetManager',
   'Administrator',
+  'Employee',
 ] as const
 
 export function userToEditFormValues(user: UserResponse): EditUserFormValues {

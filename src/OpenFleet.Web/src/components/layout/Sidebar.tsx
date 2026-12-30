@@ -15,6 +15,7 @@ import {
   Shield,
   LayoutGrid,
   Users,
+  User,
   Building2,
   Settings,
   FileText,
@@ -95,6 +96,8 @@ const navEntries: NavEntry[] = [
   },
 ]
 
+const profileNavEntries: NavItem[] = [{ label: 'Profile', to: '/profile', icon: User }]
+
 const linkBase =
   'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors'
 const linkActive =
@@ -114,7 +117,8 @@ export function Sidebar({ onClose }: SidebarProps) {
     return !item.policy || hasPolicy(item.policy)
   }
 
-  const visibleEntries = navEntries
+  const accessibleEntries = hasPolicy(AuthPolicy.AnyAuthenticated) ? navEntries : profileNavEntries
+  const visibleEntries = accessibleEntries
     .map((entry) => {
       if ('isGroup' in entry && entry.isGroup) {
         const children = entry.children.filter(isVisible)

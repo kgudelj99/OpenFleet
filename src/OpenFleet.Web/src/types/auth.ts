@@ -4,6 +4,7 @@ export type UserRole =
   | 'Supervisor'
   | 'FleetManager'
   | 'Administrator'
+  | 'Employee'
 
 export interface LoginRequest {
   email: string

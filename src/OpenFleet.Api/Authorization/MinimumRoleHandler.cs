@@ -14,10 +14,10 @@ public sealed class MinimumRoleHandler : AuthorizationHandler<MinimumRoleRequire
         if (roleClaim is null)
             return Task.CompletedTask;
 
-        if (!Enum.TryParse<UserRole>(roleClaim, ignoreCase: true, out var userRole))
+        if (!Enum.TryParse<UserRole>(roleClaim, ignoreCase: true, out var userRole) || !Enum.IsDefined(userRole))
             return Task.CompletedTask;
 
-        if (userRole >= requirement.MinimumRole)
+        if (userRole >= requirement.MinimumRole && userRole <= UserRole.Administrator)
             context.Succeed(requirement);
 
         return Task.CompletedTask;

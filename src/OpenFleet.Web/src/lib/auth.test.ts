@@ -29,6 +29,12 @@ describe('hasPolicy', () => {
     expect(hasPolicy('Viewer', AuthPolicy.TechnicianOrAbove)).toBe(false)
   })
 
+  it('denies the employee API role from existing fleet policies', () => {
+    for (const policy of Object.values(AuthPolicy)) {
+      expect(hasPolicy(5, policy)).toBe(false)
+    }
+  })
+
   it('allows technicians on technician-or-above routes', () => {
     expect(hasPolicy('Technician', AuthPolicy.TechnicianOrAbove)).toBe(true)
     expect(hasPolicy('Technician', AuthPolicy.FleetManagerOrAbove)).toBe(false)

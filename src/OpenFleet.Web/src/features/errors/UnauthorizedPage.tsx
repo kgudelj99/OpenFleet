@@ -34,10 +34,10 @@ export function UnauthorizedPage() {
 
         <div className="mt-8">
           <Link
-            to="/dashboard"
+            to="/"
             className="inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
           >
-            Go to dashboard
+            Go to home
           </Link>
         </div>
       </div>

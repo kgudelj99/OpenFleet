@@ -16,10 +16,10 @@ export function NotFoundPage() {
         The page you are looking for does not exist or may have been moved.
       </p>
       <Link
-        to="/dashboard"
+        to="/"
         className="inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:bg-brand-500 dark:hover:bg-brand-400"
       >
-        Go to dashboard
+        Go to home
       </Link>
     </div>
   )

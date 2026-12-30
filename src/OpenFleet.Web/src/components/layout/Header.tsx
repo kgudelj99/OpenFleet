@@ -3,7 +3,7 @@ import { LogOut, User, Menu, Sun, Moon } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSettings } from '@/hooks/useSettings'
 import { useDarkMode } from '@/hooks/useDarkMode'
-import { roleBadgeVariant, roleLabel } from '@/lib/auth'
+import { AuthPolicy, roleBadgeVariant, roleLabel } from '@/lib/auth'
 import { Badge } from '@/components/ui/Badge'
 
 interface HeaderProps {
@@ -11,9 +11,10 @@ interface HeaderProps {
 }
 
 export function Header({ onMenuClick }: HeaderProps) {
-  const { user, logout } = useAuth()
+  const { user, logout, hasPolicy } = useAuth()
   const { dark, toggle: toggleDark } = useDarkMode()
-  const { data: settings } = useSettings()
+  const canReadFleet = hasPolicy(AuthPolicy.AnyAuthenticated)
+  const { data: settings } = useSettings(canReadFleet)
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 dark:border-gray-800 dark:bg-gray-900 sm:px-6">
@@ -26,7 +27,7 @@ export function Header({ onMenuClick }: HeaderProps) {
       </button>
 
       <div className="hidden lg:block">
-        {settings?.organizationName && (
+        {canReadFleet && settings?.organizationName && (
           <p className="text-sm font-semibold text-gray-900 dark:text-white">
             {settings.organizationName}
           </p>

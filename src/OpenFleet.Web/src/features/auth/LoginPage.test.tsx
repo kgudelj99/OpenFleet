@@ -43,17 +43,17 @@ describe('LoginPage', () => {
 
     renderWithProviders(
       <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/dashboard" element={<div>Dashboard home</div>} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<div>Signed-in home</div>} />
       </Routes>,
-      { route: '/', withAuth: true },
+      { route: '/login', withAuth: true },
     )
 
     await user.type(screen.getByLabelText(/email/i), 'admin@openfleet.io')
     await user.type(screen.getByLabelText(/password/i), 'Admin@1234')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
 
-    expect(await screen.findByText('Dashboard home')).toBeInTheDocument()
+    expect(await screen.findByText('Signed-in home')).toBeInTheDocument()
     expect(tokenStorage.isValid()).toBe(true)
   })
 })

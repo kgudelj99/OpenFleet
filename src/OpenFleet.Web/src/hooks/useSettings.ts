@@ -6,10 +6,11 @@ export const settingsKeys = {
   current: () => [...settingsKeys.all, 'current'] as const,
 }
 
-export function useSettings() {
+export function useSettings(enabled = true) {
   return useQuery({
     queryKey: settingsKeys.current(),
     queryFn: settingsService.get,
     staleTime: 5 * 60 * 1000,
+    enabled,
   })
 }

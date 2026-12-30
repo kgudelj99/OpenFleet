@@ -1,8 +1,9 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { ProtectedRoute } from './ProtectedRoute'
 import { RoleProtectedRoute } from './RoleProtectedRoute'
 import { AuthPolicy } from '@/lib/auth'
+import { useAuth } from '@/hooks/useAuth'
 
 // Public pages
 import { LoginPage } from '@/features/auth/LoginPage'
@@ -63,6 +64,11 @@ import { SettingsPage } from '@/features/admin/SettingsPage'
 import { AuditPage } from '@/features/admin/AuditPage'
 import { AuditDetailPage } from '@/features/admin/AuditDetailPage'
 
+function HomeRedirect() {
+  const { hasPolicy } = useAuth()
+  return <Navigate to={hasPolicy(AuthPolicy.AnyAuthenticated) ? '/dashboard' : '/profile'} replace />
+}
+
 export const router = createBrowserRouter([
   {
     path: '/login',
@@ -84,234 +90,243 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Navigate to="/dashboard" replace /> },
-      { path: 'dashboard', element: <DashboardPage /> },
+      { index: true, element: <HomeRedirect /> },
       { path: 'profile', element: <ProfilePage /> },
-      { path: 'vehicles', element: <VehiclesPage /> },
       {
-        path: 'vehicles/new',
         element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <VehicleCreatePage />
+          <RoleProtectedRoute policy={AuthPolicy.AnyAuthenticated}>
+            <Outlet />
           </RoleProtectedRoute>
         ),
-      },
-      { path: 'vehicles/:id', element: <VehicleDetailPage /> },
-      {
-        path: 'vehicles/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <VehicleEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'assets', element: <AssetsPage /> },
-      { path: 'assets/new', element: <AssetCreatePage /> },
-      { path: 'assets/:id', element: <AssetDetailPage /> },
-      {
-        path: 'assets/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <AssetEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'work-orders', element: <WorkOrdersPage /> },
-      {
-        path: 'work-orders/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <WorkOrderCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'work-orders/:id', element: <WorkOrderDetailPage /> },
-      {
-        path: 'work-orders/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <WorkOrderEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'inspections', element: <InspectionsPage /> },
-      {
-        path: 'inspections/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <InspectionCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'inspections/:id', element: <InspectionDetailPage /> },
-      {
-        path: 'inspections/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
-            <InspectionEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'maintenance', element: <MaintenancePage /> },
-      {
-        path: 'maintenance/schedules/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <MaintenanceScheduleCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'maintenance/schedules/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <MaintenanceScheduleEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'parts', element: <PartsPage /> },
-      {
-        path: 'parts/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <PartCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'parts/:id', element: <PartDetailPage /> },
-      {
-        path: 'parts/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <PartEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'vendors', element: <VendorsPage /> },
-      {
-        path: 'vendors/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <VendorCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'vendors/:id', element: <VendorDetailPage /> },
-      {
-        path: 'vendors/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <VendorEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      { path: 'integrations', element: <IntegrationsPage /> },
-      { path: 'integrations/:id', element: <IntegrationDetailPage /> },
-      { path: 'reports', element: <ReportsIndexPage /> },
-      { path: 'reports/:slug', element: <ReportDetailPage /> },
-      {
-        path: 'admin',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <AdminIndexPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/users',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <UsersPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/users/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <UserCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/users/:id',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <UserDetailPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/users/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <UserEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/roles',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <RolesPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/departments',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <DepartmentsPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/departments/new',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <DepartmentCreatePage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/departments/:id',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <DepartmentDetailPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/departments/:id/edit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <DepartmentEditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/settings',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
-            <SettingsPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/audit',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <AuditPage />
-          </RoleProtectedRoute>
-        ),
-      },
-      {
-        path: 'admin/audit/:id',
-        element: (
-          <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
-            <AuditDetailPage />
-          </RoleProtectedRoute>
-        ),
+        children: [
+          { path: 'dashboard', element: <DashboardPage /> },
+          { path: 'vehicles', element: <VehiclesPage /> },
+          {
+            path: 'vehicles/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <VehicleCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'vehicles/:id', element: <VehicleDetailPage /> },
+          {
+            path: 'vehicles/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <VehicleEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'assets', element: <AssetsPage /> },
+          { path: 'assets/new', element: <AssetCreatePage /> },
+          { path: 'assets/:id', element: <AssetDetailPage /> },
+          {
+            path: 'assets/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <AssetEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'work-orders', element: <WorkOrdersPage /> },
+          {
+            path: 'work-orders/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <WorkOrderCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'work-orders/:id', element: <WorkOrderDetailPage /> },
+          {
+            path: 'work-orders/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <WorkOrderEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'inspections', element: <InspectionsPage /> },
+          {
+            path: 'inspections/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <InspectionCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'inspections/:id', element: <InspectionDetailPage /> },
+          {
+            path: 'inspections/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.TechnicianOrAbove}>
+                <InspectionEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'maintenance', element: <MaintenancePage /> },
+          {
+            path: 'maintenance/schedules/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <MaintenanceScheduleCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'maintenance/schedules/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <MaintenanceScheduleEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'parts', element: <PartsPage /> },
+          {
+            path: 'parts/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <PartCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'parts/:id', element: <PartDetailPage /> },
+          {
+            path: 'parts/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <PartEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'vendors', element: <VendorsPage /> },
+          {
+            path: 'vendors/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <VendorCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'vendors/:id', element: <VendorDetailPage /> },
+          {
+            path: 'vendors/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <VendorEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          { path: 'integrations', element: <IntegrationsPage /> },
+          { path: 'integrations/:id', element: <IntegrationDetailPage /> },
+          { path: 'reports', element: <ReportsIndexPage /> },
+          { path: 'reports/:slug', element: <ReportDetailPage /> },
+          {
+            path: 'admin',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <AdminIndexPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/users',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <UsersPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/users/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <UserCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/users/:id',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <UserDetailPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/users/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <UserEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/roles',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <RolesPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/departments',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <DepartmentsPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/departments/new',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <DepartmentCreatePage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/departments/:id',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <DepartmentDetailPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/departments/:id/edit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <DepartmentEditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/settings',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.AdminOnly}>
+                <SettingsPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/audit',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <AuditPage />
+              </RoleProtectedRoute>
+            ),
+          },
+          {
+            path: 'admin/audit/:id',
+            element: (
+              <RoleProtectedRoute policy={AuthPolicy.FleetManagerOrAbove}>
+                <AuditDetailPage />
+              </RoleProtectedRoute>
+            ),
+          },
+        ],
       },
     ],
   },

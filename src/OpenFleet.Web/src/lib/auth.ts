@@ -48,17 +48,19 @@ export const roleLabel: Record<UserRole, string> = {
   Supervisor: 'Supervisor',
   FleetManager: 'Fleet Manager',
   Administrator: 'Administrator',
+  Employee: 'Employee',
 }
 
 export const roleBadgeVariant: Record<
   UserRole,
-  'neutral' | 'info' | 'default' | 'warning' | 'danger'
+  'success' | 'neutral' | 'info' | 'default' | 'warning' | 'danger'
 > = {
   Viewer: 'neutral',
   Technician: 'info',
   Supervisor: 'default',
   FleetManager: 'warning',
   Administrator: 'danger',
+  Employee: 'success',
 }
 
 /** Decode JWT exp claim (seconds since epoch). Returns null if unreadable. */

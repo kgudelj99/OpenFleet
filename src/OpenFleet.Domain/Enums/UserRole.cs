@@ -2,9 +2,10 @@ namespace OpenFleet.Domain.Enums;
 
 public enum UserRole
 {
-    Viewer,
+    Viewer = 0,
     Technician,
     Supervisor,
     FleetManager,
-    Administrator
+    Administrator,
+    Employee = 5
 }

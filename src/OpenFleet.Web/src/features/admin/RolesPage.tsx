@@ -13,6 +13,7 @@ const ROLES: UserRole[] = [
   'Supervisor',
   'FleetManager',
   'Administrator',
+  'Employee',
 ]
 
 const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
@@ -21,6 +22,7 @@ const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
   Supervisor: 'Technician capabilities plus broader operational oversight.',
   FleetManager: 'Can manage inventory, vendors, maintenance schedules, and audit history.',
   Administrator: 'Full access including user management and administration screens.',
+  Employee: 'Can create, view, update, and delete their own company vehicle reservations.',
 }
 
 const ROLE_POLICIES: Record<UserRole, string[]> = {
@@ -29,6 +31,7 @@ const ROLE_POLICIES: Record<UserRole, string[]> = {
   Supervisor: ['Technician routes'],
   FleetManager: ['Fleet manager routes (parts, vendors, maintenance, audit logs)'],
   Administrator: ['All routes including user administration'],
+  Employee: ['Reservation routes (create/view/edit/delete own reservations)'],
 }
 
 export function RolesPage() {

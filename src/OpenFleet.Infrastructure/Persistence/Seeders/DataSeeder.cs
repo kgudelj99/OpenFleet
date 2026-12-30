@@ -85,8 +85,21 @@ public static class DataSeeder
                 IsActive = true,
                 IsDemoUser = true,
                 DepartmentId = departments[0].Id
+            },
+             new()
+            {
+                Id = Guid.Parse("22222222-0000-0000-0000-000000000005"),
+                FirstName = "Kristina", LastName = "Gudelj",
+                Email = "kristinag0609@gmail.com",
+                PasswordHash = BcryptNet.HashPassword("Employee@1234"),
+                Role = UserRole.Employee,
+                IsActive = true,
+                DepartmentId = departments[0].Id
             }
+
         };
+        
+
         await context.Users.AddRangeAsync(users);
         await context.SaveChangesAsync();
 

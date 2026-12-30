@@ -7,6 +7,7 @@ const userRoleValues = [
   'Supervisor',
   'FleetManager',
   'Administrator',
+  'Employee',
 ] as const
 
 export const createUserFormSchema = z.object({

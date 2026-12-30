@@ -22,7 +22,7 @@ export function LoginPage() {
 
   useEffect(() => {
     if (tokenStorage.isValid() && isAuthenticated) {
-      navigate('/dashboard', { replace: true })
+      navigate('/', { replace: true })
     }
   }, [isAuthenticated, navigate])
 
@@ -35,7 +35,7 @@ export function LoginPage() {
     setError(null)
     try {
       await login.mutateAsync({ email, password })
-      navigate('/dashboard', { replace: true })
+      navigate('/', { replace: true })
     } catch (err) {
       setError(getApiErrorMessage(err))
     }

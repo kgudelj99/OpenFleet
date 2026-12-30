@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useToast } from '@/components/ui/Toaster'
 import { useAuth } from '@/hooks/useAuth'
+import { AuthPolicy } from '@/lib/auth'
 import {
   createNotificationsConnection,
   startNotificationsConnection,
@@ -66,7 +67,8 @@ export function handleMaintenanceOverdue(
 }
 
 export function useRealtimeNotifications(): void {
-  const { isAuthenticated } = useAuth()
+  const { hasPolicy } = useAuth()
+  const canReceiveNotifications = hasPolicy(AuthPolicy.AnyAuthenticated)
   const toast = useToast()
   const queryClient = useQueryClient()
   const toastRef = useRef(toast)
@@ -75,7 +77,7 @@ export function useRealtimeNotifications(): void {
   queryClientRef.current = queryClient
 
   useEffect(() => {
-    if (!isAuthenticated) return
+    if (!canReceiveNotifications) return
 
     const connection = createNotificationsConnection()
 
@@ -94,5 +96,5 @@ export function useRealtimeNotifications(): void {
     return () => {
       void stopNotificationsConnection(connection)
     }
-  }, [isAuthenticated])
+  }, [canReceiveNotifications])
 }
