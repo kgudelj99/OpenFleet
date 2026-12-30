@@ -3,7 +3,7 @@
 # API and Postgres must share the same region for private-network DNS.
 
 services:
-  # ── .NET 8 API (Docker) ──────────────────────────────────────
+  # ── .NET 10 API (Docker) ─────────────────────────────────────
   - type: web
     name: openfleet-api
     runtime: docker

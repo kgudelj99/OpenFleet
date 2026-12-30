@@ -4,7 +4,9 @@ using System.Text;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
@@ -30,10 +32,8 @@ public class OpenFleetWebFactory : WebApplicationFactory<Program>
 
         builder.ConfigureServices(services =>
         {
-            var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<OpenFleetDbContext>));
-            if (descriptor is not null)
-                services.Remove(descriptor);
+            services.RemoveAll<DbContextOptions<OpenFleetDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<OpenFleetDbContext>>();
 
             services.AddDbContext<OpenFleetDbContext>(options =>
                 options.UseInMemoryDatabase("OpenFleetIntegrationTestDb"));

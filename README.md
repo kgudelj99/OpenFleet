@@ -2,9 +2,9 @@
 
 ![CI Status](https://github.com/warrengalyen/OpenFleet/actions/workflows/ci.yml/badge.svg)
 
-**A full-stack fleet and maintenance management system built with .NET 8 and React.**
+**A full-stack fleet and maintenance management system built with .NET 10 and React.**
 
-OpenFleet is an open source application for managing vehicles, maintenance, inspections, work orders, inventory, vendors, reporting, and fleet operations. It combines a .NET 8 REST API with a React frontend and focuses on building a maintainable, well-tested business application using modern development practices.
+OpenFleet is an open source application for managing vehicles, maintenance, inspections, work orders, inventory, vendors, reporting, and fleet operations. It combines a .NET 10 REST API with a React frontend and focuses on building a maintainable, well-tested business application using modern development practices.
 
 ## Live Demo
 
@@ -76,7 +76,7 @@ Rather than focusing on individual CRUD screens, OpenFleet models the workflows 
 
 | Layer            | Technology                                |
 | ---------------- | ----------------------------------------- |
-| API              | .NET 8, ASP.NET Core, EF Core, PostgreSQL |
+| API              | .NET 10, ASP.NET Core, EF Core, PostgreSQL |
 | PDF generation   | QuestPDF (Community license; see docs/architecture.md) |
 | Real-time        | ASP.NET Core SignalR + `@microsoft/signalr` |
 | Frontend         | React, TypeScript, Vite                   |
