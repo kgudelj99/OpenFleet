@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { clsx } from 'clsx'
 import {
+  CarFront,
+  CalendarCheck,
   LayoutDashboard,
   Truck,
   Package,
@@ -15,7 +17,6 @@ import {
   Shield,
   LayoutGrid,
   Users,
-  User,
   Building2,
   Settings,
   FileText,
@@ -40,7 +41,12 @@ interface NavGroup {
 
 type NavEntry = NavItem | ({ isGroup: true } & NavGroup)
 
-const navEntries: NavEntry[] = [
+const commonNavEntries: NavItem[] = [
+  { label: 'Vehicle reservation', to: 'vehicle-reservations', icon: CarFront },
+  { label: 'My reservations', to: 'my-reservations', icon: CalendarCheck },
+]
+
+const roleBasedNavEntries: NavEntry[] = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'Vehicles', to: '/vehicles', icon: Truck },
   { label: 'Assets', to: '/assets', icon: Package },
@@ -96,7 +102,6 @@ const navEntries: NavEntry[] = [
   },
 ]
 
-const profileNavEntries: NavItem[] = [{ label: 'Profile', to: '/profile', icon: User }]
 
 const linkBase =
   'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors'
@@ -117,17 +122,32 @@ export function Sidebar({ onClose }: SidebarProps) {
     return !item.policy || hasPolicy(item.policy)
   }
 
-  const accessibleEntries = hasPolicy(AuthPolicy.AnyAuthenticated) ? navEntries : profileNavEntries
-  const visibleEntries = accessibleEntries
+  const accessibleEntries = hasPolicy(AuthPolicy.AnyAuthenticated) ? roleBasedNavEntries : []
+  const visibleRoleEntries = accessibleEntries
     .map((entry) => {
-      if ('isGroup' in entry && entry.isGroup) {
+      if ('isGroup' in entry) {
         const children = entry.children.filter(isVisible)
         if (children.length === 0) return null
         return { ...entry, children }
       }
-      return isVisible(entry as NavItem) ? entry : null
+      return isVisible(entry) ? entry : null
     })
     .filter((entry): entry is NavEntry => entry !== null)
+
+  function renderNavItem({ label, to, icon: Icon }: NavItem) {
+    return (
+      <li key={to}>
+        <NavLink
+          to={to}
+          onClick={onClose}
+          className={({ isActive }) => clsx(linkBase, isActive ? linkActive : linkInactive)}
+        >
+          <Icon className="h-4 w-4 shrink-0" />
+          {label}
+        </NavLink>
+      </li>
+    )
+  }
 
   return (
     <aside className="flex h-full flex-col border-r border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
@@ -160,9 +180,12 @@ export function Sidebar({ onClose }: SidebarProps) {
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 scrollbar-thin">
-        <ul className="space-y-0.5">
-          {visibleEntries.map((entry) => {
-            if ('isGroup' in entry && entry.isGroup) {
+        <ul className="space-y-0.5">{commonNavEntries.map(renderNavItem)}</ul>
+        {visibleRoleEntries.length > 0 && (
+          <ul className="mt-3 space-y-0.5 border-t border-gray-200 pt-3 dark:border-gray-700">
+            {visibleRoleEntries.map((entry) => {
+              if (!('isGroup' in entry)) return renderNavItem(entry)
+
               const { label, icon: Icon, children } = entry
               return (
                 <li key={label}>
@@ -185,43 +208,14 @@ export function Sidebar({ onClose }: SidebarProps) {
 
                   {adminOpen && (
                     <ul className="mt-0.5 space-y-0.5 pl-4">
-                      {children.map(({ label: childLabel, to, icon: ChildIcon }) => (
-                        <li key={to}>
-                          <NavLink
-                            to={to}
-                            onClick={onClose}
-                            className={({ isActive }) =>
-                              clsx(linkBase, isActive ? linkActive : linkInactive)
-                            }
-                          >
-                            <ChildIcon className="h-4 w-4 shrink-0" />
-                            {childLabel}
-                          </NavLink>
-                        </li>
-                      ))}
+                      {children.map(renderNavItem)}
                     </ul>
                   )}
                 </li>
               )
-            }
-
-            const { label, to, icon: Icon } = entry as NavItem
-            return (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    clsx(linkBase, isActive ? linkActive : linkInactive)
-                  }
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  {label}
-                </NavLink>
-              </li>
-            )
-          })}
-        </ul>
+            })}
+          </ul>
+        )}
       </nav>
 
       <div className="border-t border-gray-100 px-4 py-3 dark:border-gray-800">

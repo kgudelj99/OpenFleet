@@ -64,9 +64,13 @@ import { SettingsPage } from '@/features/admin/SettingsPage'
 import { AuditPage } from '@/features/admin/AuditPage'
 import { AuditDetailPage } from '@/features/admin/AuditDetailPage'
 
+// Reservation vehicle - common pages
+import { VehicleReservationPage } from '@/features/reservations/VehicleReservationPage'
+import { MyReservationsPage } from '@/features/reservations/MyReservationsPage'
+
 function HomeRedirect() {
   const { hasPolicy } = useAuth()
-  return <Navigate to={hasPolicy(AuthPolicy.AnyAuthenticated) ? '/dashboard' : '/profile'} replace />
+  return <Navigate to={hasPolicy(AuthPolicy.AnyAuthenticated) ? '/dashboard' : '/vehicle-reservations'} replace />
 }
 
 export const router = createBrowserRouter([
@@ -92,6 +96,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomeRedirect /> },
       { path: 'profile', element: <ProfilePage /> },
+      { path: 'vehicle-reservations', element: <VehicleReservationPage /> },
+      { path: 'my-reservations', element: <MyReservationsPage /> },
       {
         element: (
           <RoleProtectedRoute policy={AuthPolicy.AnyAuthenticated}>
